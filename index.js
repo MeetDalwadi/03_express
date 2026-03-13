@@ -5,6 +5,8 @@ const app = express();
 const PORT = process.env.PORT;
 let users = null;
 
+app.use(express.urlencoded({ extended: true }));
+
 con.query("select * from users", (err, result) => {
   if (err) {
     throw err;
@@ -42,7 +44,9 @@ app
   });
 
 app.post("/api/user", (req, res) => {
-  res.json({ status: "panding" });
+  const data = req.body
+//   con.query("insert first_name,")
+  
 });
 
 app.listen(PORT, () => {
